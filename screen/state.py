@@ -1,0 +1,32 @@
+"""Values the screen and the Hue bridge share while the program runs."""
+
+connected = False
+online = 0
+total = 0
+preset = None
+presets_open = False
+scenes = []
+light_state = {}
+light_names = {}
+light_caps = {}
+selected = None
+menu_bri = 1
+view = "home"
+encoder_steps = 0
+voice_line = ""
+voice_until = 0
+voice_energy = 0.0
+voice_mode = ""
+preset_heard = ""
+wake_word = "Jarvis"
+wake_heard = ""
+console_awake = False
+start_request = False
+speech_until = 0
+hot_since = 0
+meross_on = False
+meross_online = False
+controls_edit = False
+control_pick = []
+preset_pick = ""
+pending_button_preset = None

@@ -1,0 +1,16 @@
+[Unit]
+Description=Paint the Waveshare panel black when the Pi shuts down
+After=local-fs.target
+# Start before Console 1 so this unit stops after Console 1 has released the panel.
+Before=console1.service
+Before=shutdown.target reboot.target halt.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+ExecStop=/usr/bin/python3 /home/freddie/light-console/scripts/blank-panel.py
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

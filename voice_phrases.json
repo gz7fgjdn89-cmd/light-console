@@ -1,0 +1,12 @@
+{
+  "_readme": "Each key is a sentence you say after Jarvis. The value is a built-in light action: office on/off, bedroom on/off, living on/off, plug on/off, or all off. Built-in commands still work. Save this file; the next spoken command uses the new sentences.",
+  "office lights on": "office on",
+  "office lights off": "office off",
+  "bedroom lights on": "bedroom on",
+  "bedroom lights off": "bedroom off",
+  "living room lights on": "living on",
+  "living room lights off": "living off",
+  "living room lamp on": "plug on",
+  "living room lamp off": "plug off",
+  "good night": "all off"
+}

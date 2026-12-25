@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 300" width="180" height="300">
+  <!-- Clean recreation of the geometric logo sketch -->
+  <!-- Units are arbitrary but proportional. Scale as needed. -->
+  <!-- Recommended stroke: 2–3 units at this size -->
+  <!-- Overall proportions: height ≈ 1.67 × width -->
+
+  <g fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main upper diamond -->
+    <polygon points="90,8 140,62 90,116 40,62"/>
+    <!-- Main lower diamond -->
+    <polygon points="90,184 140,238 90,292 40,238"/>
+
+    <!-- Central vertical line -->
+    <line x1="90" y1="8" x2="90" y2="292"/>
+
+    <!-- Upper inner leaf/petal curves -->
+    <path d="M90,62 C72,42 48,48 42,68 C48,88 72,94 90,82"/>
+    <path d="M90,62 C108,42 132,48 138,68 C132,88 108,94 90,82"/>
+
+    <!-- Lower inner leaf/petal curves -->
+    <path d="M90,238 C72,258 48,252 42,232 C48,212 72,206 90,218"/>
+    <path d="M90,238 C108,258 132,252 138,232 C132,212 108,206 90,218"/>
+
+    <!-- Top short accent lines (as in sketch) -->
+    <line x1="74" y1="22" x2="90" y2="8"/>
+    <line x1="106" y1="22" x2="90" y2="8"/>
+    <line x1="66" y1="30" x2="82" y2="16"/>
+    <line x1="114" y1="30" x2="98" y2="16"/>
+  </g>
+</svg>

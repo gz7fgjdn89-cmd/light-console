@@ -1,0 +1,23 @@
+[Unit]
+Description=Console 1 light console
+# Start as soon as the disk and sound are ready. Do not wait for
+# multi-user.target: on this Pi that target sits about 90 seconds for a
+# graphics device the Waveshare panel never creates.
+After=local-fs.target sound.target
+Wants=sound.target
+
+[Service]
+Type=simple
+User=freddie
+Group=freddie
+SupplementaryGroups=video gpio input spi i2c audio
+WorkingDirectory=/home/freddie/light-console
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/freddie/light-console/scripts/start-console1.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=8
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

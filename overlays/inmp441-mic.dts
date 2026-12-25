@@ -1,0 +1,67 @@
+/dts-v1/;
+/plugin/;
+
+/* INMP441 I2S microphone on the Pi header:
+ *   SCK/BCLK = GPIO18 (pin 12)
+ *   WS/LRCLK = GPIO19 (pin 35)
+ *   SD       = GPIO20 (pin 38)
+ * GPIO16 stays free for Button 2. GPIO21 stays free for Button 1.
+ * The stock googlevoicehat overlay claims GPIO16, so this card is used instead.
+ */
+
+/ {
+	compatible = "brcm,bcm2835";
+
+	fragment@0 {
+		target = <&i2s_clk_producer>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <&inmp441_pins>;
+		};
+	};
+
+	fragment@1 {
+		target = <&gpio>;
+		__overlay__ {
+			inmp441_pins: inmp441_pins {
+				function = "i2s0";
+				pins = "gpio18", "gpio19", "gpio20";
+				bias-disable;
+			};
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			inmp441_codec: inmp441-codec {
+				#sound-dai-cells = <0>;
+				compatible = "invensense,ics43432";
+				status = "okay";
+			};
+		};
+	};
+
+	fragment@3 {
+		target-path = "/";
+		__overlay__ {
+			sound_inmp441: sound-inmp441 {
+				compatible = "simple-audio-card";
+				simple-audio-card,name = "inmp441";
+				simple-audio-card,format = "i2s";
+				simple-audio-card,bitclock-slave = <&dailink0_slave>;
+				simple-audio-card,frame-slave = <&dailink0_slave>;
+				status = "okay";
+
+				simple-audio-card,cpu {
+					sound-dai = <&i2s_clk_producer>;
+				};
+
+				dailink0_slave: simple-audio-card,codec {
+					sound-dai = <&inmp441_codec>;
+				};
+			};
+		};
+	};
+};

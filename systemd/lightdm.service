@@ -1,0 +1,22 @@
+[Unit]
+Description=Light Display Manager
+Documentation=man:lightdm(1)
+# This Pi drives a Waveshare SPI panel and has no /dev/dri/card0.
+# Waiting for that device holds boot for about 90 seconds.
+After=systemd-user-sessions.service
+
+# replaces plymouth-quit since lightdm quits plymouth on its own
+Conflicts=plymouth-quit.service
+After=plymouth-quit.service
+
+# lightdm takes responsibility for stopping plymouth, so if it fails
+# for any reason, make sure plymouth still stops
+OnFailure=plymouth-quit.service
+
+[Service]
+ExecStart=/usr/sbin/lightdm
+Restart=always
+BusName=org.freedesktop.DisplayManager
+
+[Install]
+Alias=display-manager.service

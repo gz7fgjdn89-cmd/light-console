@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local secrets. Keep the real files in ~/.config/light-console/.
+*.env
+hue.env
+meross.env
+bridge/config.local.py
+
+# Editor and runtime leftovers
+.cursor/
+.claude/
+.lgd-nfy0
+*.swp
+*~
